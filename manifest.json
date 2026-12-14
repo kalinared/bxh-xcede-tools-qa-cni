@@ -10,12 +10,12 @@
   "flywheel": {
     "suite": "BXH/XCEDE Tools CNI"
   },
-  "version": "1.0.2_1.11.14",
+  "version": "1.0.3_1.11.14",
   "custom": {
-    "docker-image": "flywheel/bxh-xcede-tools-qa-cni:1.0.2_1.11.14",
+    "docker-image": "flywheel/bxh-xcede-tools-qa-cni:1.0.3_1.11.14",
     "gear-builder": {
       "category": "qa",
-      "image": "flywheel/bxh-xcede-tools-qa-cni:1.0.2_1.11.14"
+      "image": "flywheel/bxh-xcede-tools-qa-cni:1.0.3_1.11.14"
     }
   },
   "config": {

@@ -12,9 +12,23 @@ import os
 import re
 import json
 import logging
+import math
 import datetime
 logging.basicConfig()
 log = logging.getLogger('metadata')
+
+
+def sanitize(obj):
+    """Replace NaN/Infinity (which BXH emits for stats it can't compute)
+    with None. json.dump would otherwise write bare NaN tokens, which are
+    not valid JSON and make Flywheel's output upload fail."""
+    if isinstance(obj, dict):
+        return dict((k, sanitize(v)) for k, v in obj.items())
+    if isinstance(obj, list):
+        return [sanitize(v) for v in obj]
+    if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+        return None
+    return obj
 
 
 # Generate metadata
@@ -68,7 +82,7 @@ def metadata_gen(config_file, qa_stats_file):
                         qa_info = json.load(qa_f, strict=False)
 
                     # Add qa_info to info key
-                    fdict['info'] = qa_info
+                    fdict['info'] = sanitize(qa_info)
 
                 # Append this file dict to the list
                 files.append(fdict)
@@ -79,7 +93,7 @@ def metadata_gen(config_file, qa_stats_file):
         metadata['acquisition']['files'] = files
         metadata_file = os.path.join(outbase, '.metadata.json')
         with open(metadata_file, 'w') as metafile:
-            json.dump(metadata, metafile)
+            json.dump(metadata, metafile, allow_nan=False)
 
     return metadata_file
 

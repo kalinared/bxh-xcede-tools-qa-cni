@@ -28,7 +28,7 @@ fw-beta gear build .
 ```
 or with Docker directly:
 ```
-docker build -t flywheel/bxh-xcede-tools-qa-cni:1.0.2_1.11.14 ./
+docker build -t flywheel/bxh-xcede-tools-qa-cni:1.0.3_1.11.14 ./
 ```
 The image is always built for `linux/amd64`, since AFNI and BXH are x86_64 only. On Apple Silicon Macs it runs under emulation, which is slower. Add `--no-cache` only when you want a completely fresh build.
 
