@@ -1,18 +1,22 @@
 {
-  "name": "bxh-xcede-tools-qa",
-  "label": "BXH-XCEDE-TOOLS: fMRI QA (v1.11.14)",
+  "name": "bxh-xcede-tools-qa-cni",
+  "label": "BXH-XCEDE-TOOLS-CNI: fMRI QA (v1.11.14)",
   "description": "Use BXH/XCEDE Tools to perform QA (quality assurance) calculations and produce images, graphs, and/or XML data as output. fmriqa_phantomqa.pl and fmriqa_generate.pl produce an HTML report with various QA measures. fmriqa_phantomqa.pl was designed for fMRI images of the BIRN stability phantom, and fmriqa_generate.pl has been used for human fMRI data.",
   "author": "Syam Gadde <gadde@biac.duke.edu>",
   "maintainer": "Michael Perry <support@flywheel.io>",
   "url": "https://www.nitrc.org/projects/bxh_xcede_tools/",
-  "source": "https://github.com/flywheel-apps/bxh-xcede-tools-qa/",
+  "source": "https://github.com/kalinared/bxh-xcede-tools-qa-cni/",
   "license": "Other",
   "flywheel": {
-    "suite": "BXH/XCEDE Tools"
+    "suite": "BXH/XCEDE Tools CNI"
   },
   "version": "1.0.2_1.11.14",
   "custom": {
-    "docker-image": "flywheel/bxh-xcede-tools-qa:1.0.2_1.11.14"
+    "docker-image": "flywheel/bxh-xcede-tools-qa-cni:1.0.2_1.11.14",
+    "gear-builder": {
+      "category": "qa",
+      "image": "flywheel/bxh-xcede-tools-qa-cni:1.0.2_1.11.14"
+    }
   },
   "config": {
     "birn_phantom": {
@@ -33,7 +37,7 @@
   },
   "inputs": {
     "fmri_input": {
-      "description": "fMRI input file for bxh-xcede-tools-qa. This can be either a DICOM archive ('.dicom.zip'), or a folder of DICOM files, or an enhanced DICOM image (gzipped or not, e.g., 'IM0001.gz', 'IM0001'), or a NIfTI file.",
+      "description": "fMRI input file for bxh-xcede-tools-qa-cni. This can be either a DICOM archive ('.dicom.zip'), or a folder of DICOM files, or an enhanced DICOM image (gzipped or not, e.g., 'IM0001.gz', 'IM0001'), or a NIfTI file.",
       "base": "file",
       "type": {
         "enum": [
@@ -42,5 +46,13 @@
         ]
       }
     }
+  },
+  "environment": {
+    "URL": "https://github.com/zTrix/webpage2html/archive/4dec20eba862335aaf1718d04b313bdc96e7dc8e.zip",
+    "COMMIT": "4dec20eba862335aaf1718d04b313bdc96e7dc8e",
+    "FLYWHEEL": "/flywheel/v0",
+    "VERSION": "bxh_xcede_tools-1.11.14-lsb30.x86_64",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/bxh_xcede_tools-1.11.14-lsb30.x86_64/bin",
+    "PWD": "/flywheel/v0"
   }
 }

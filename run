@@ -2,7 +2,7 @@
 #
 #
 
-CONTAINER='[flywheel/bxh-xcede-tools-qa]'
+CONTAINER='[flywheel/bxh-xcede-tools-qa-cni]'
 echo -e "$CONTAINER  Running..."
 
 ##############################################################################
